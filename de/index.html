@@ -1123,7 +1123,7 @@
     var root=document.getElementById('loc-carousel'); if(!root) return;
     var slides=root.querySelectorAll('.slide'), dots=root.querySelectorAll('.carousel-dots button'), i=0, timer=null, stopped=false;
     function show(n){ i=n; slides.forEach(function(s,k){s.classList.toggle('is-active',k===n);}); dots.forEach(function(d,k){d.classList.toggle('is-active',k===n); d.setAttribute('aria-pressed',k===n);}); }
-    function start(){ if(stopped||timer) return; timer=setInterval(function(){ show((i+1)%slides.length); }, 5000); }
+    function start(){ if(stopped||timer) return; timer=setInterval(function(){ show((i+1)%slides.length); }, 3000); }
     function pause(){ clearInterval(timer); timer=null; }
     function stop(){ stopped=true; pause(); }
     dots.forEach(function(d,k){ d.addEventListener('click', function(){ stop(); show(k); }); });
