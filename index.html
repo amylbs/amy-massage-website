@@ -96,12 +96,23 @@
           "name": "Pure Wellness",
           "description": "A slower, calming full-body massage to relax and unwind."
         }
+      },
+      {
+        "@type": "Offer",
+        "name": "Reset, 30 minutes",
+        "price": "PRICE_RESET",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Reset",
+          "description": "Focused massage for head, neck and shoulders, including face and jaw."
+        }
       }
     ]
   },
   "potentialAction": {
     "@type": "ReserveAction",
-    "target": "https://www.fresha.com/book-now/formtheory-pr6mm7jr/all-offer?share=true&pId=3095569"
+    "target": "https://cal.com/bodywork-by-amy"
   }
 }
 </script>
@@ -363,7 +374,7 @@
   /* Offerings — editorial hairline grid, in the spirit of Function Health */
   .offer-grid{
     display:grid;
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns:repeat(3, 1fr);
     border-top:1px solid rgba(51,23,32,0.14);
     margin-top:20px;
   }
@@ -372,7 +383,11 @@
     border-right:1px solid rgba(51,23,32,0.14);
     border-bottom:1px solid rgba(51,23,32,0.14);
   }
-  .offer-grid .offer-cell:nth-child(2n){border-right:none;}
+  .offer-grid .offer-cell:nth-child(3n){border-right:none;}
+  .offer-cell{display:flex; flex-direction:column;}
+  .offer-cell .durations{margin-bottom:24px;}
+  .offer-cell .book-link{margin-top:auto; align-self:flex-start; font-family:'Plus Jakarta Sans', sans-serif; font-size:14px; font-weight:500; color:var(--terracotta); text-decoration:none; border-bottom:1.5px solid currentColor; padding-bottom:2px;}
+  .offer-cell .book-link:hover{color:var(--charcoal);}
   .offer-cell h3{
     font-size:24px;
     font-weight:400;
@@ -746,7 +761,7 @@
   .offer-cell.highlight{align-items:center;}
   .offer-cell.highlight .cta{width:162px; text-align:center; font-size:15px; padding-left:0; padding-right:0;}
   @media (max-width:760px){.offer-cell.highlight{align-items:flex-start;} .offer-cell.highlight .cta{width:100%;}}
-  @media (max-width:760px){.offer-grid .offer-cell:first-child{border-bottom:1px solid rgba(51,23,32,0.14);}}
+  @media (max-width:760px){.offer-grid .offer-cell:nth-child(-n+2){border-bottom:1px solid rgba(51,23,32,0.14);}}
   /* Optical centering: nudge label text down 1px */
   .cta{padding-top:16px; padding-bottom:14px;}
   .hero .cta{padding-top:16px; padding-bottom:14px;}
@@ -792,7 +807,7 @@
   <div class="hero-scrim" aria-hidden="true"></div>
   <h1>Massage therapy that supports an active life</h1>
   <p class="lede">Every session meets you where you are, whether that's releasing tension, easing into movement, or simply relaxing.</p>
-  <a href="https://www.fresha.com/book-now/formtheory-pr6mm7jr/all-offer?share=true&amp;pId=3095569" target="_blank" rel="noopener" class="cta">Book a session</a>
+  <a href="https://cal.com/bodywork-by-amy" data-cal-link="bodywork-by-amy" class="cta">Book a session</a>
 
   <div class="hero-stats">
     <div>
@@ -832,6 +847,7 @@
           <p><strong>60 min</strong> Focused work on one or two areas that need it most.</p>
           <p><strong>90 min</strong> A full-body reset through your whole back body, plus extra time where you hold the most strain.</p>
         </div>
+        <a href="https://cal.com/bodywork-by-amy/deep" data-cal-link="bodywork-by-amy/deep" class="book-link">Book Signature</a>
       </div>
       <div class="offer-cell">
         <h3>Pure Wellness</h3>
@@ -840,13 +856,22 @@
           <p><strong>60 min</strong> A calming session to unwind and reset.</p>
           <p><strong>90 min</strong> Adds time for the often-forgotten spots: hands, feet and head.</p>
         </div>
+        <a href="https://cal.com/bodywork-by-amy/relax" data-cal-link="bodywork-by-amy/relax" class="book-link">Book Pure Wellness</a>
+      </div>
+            <div class="offer-cell">
+        <h3>Reset</h3>
+        <p>For tight shoulders, neck and upper back from stress or screen time. Includes the often-neglected head, face and jaw, especially good if you grind your teeth at night.</p>
+        <div class="durations">
+          <p><strong>30 min</strong> A short, focused session for head, neck and shoulders.</p>
+        </div>
+        <a href="https://cal.com/bodywork-by-amy/reset" data-cal-link="bodywork-by-amy/reset" class="book-link">Book Reset</a>
       </div>
       <div class="offer-cell highlight">
         <div>
           <div class="big num">€70 / €100</div>
-          <p class="pricing-note">60 or 90 minutes, same price for either session.</p>
+          <p class="pricing-note">Signature and Pure Wellness, 60 or 90 minutes. Reset, 30 minutes: €PRICE_RESET.</p>
         </div>
-        <a href="https://www.fresha.com/book-now/formtheory-pr6mm7jr/all-offer?share=true&amp;pId=3095569" target="_blank" rel="noopener" class="cta">Book a session</a>
+        <a href="https://cal.com/bodywork-by-amy" data-cal-link="bodywork-by-amy" class="cta">Book a session</a>
       </div>
     </div>
   </div>
@@ -1017,7 +1042,7 @@
     <p class="label">Book</p>
     <h2>Ready to make this part of your routine?</h2>
     <p class="lede">Book a 60 or 90 minute session, blended to what your body needs, near Mauerpark in Berlin.</p>
-    <a href="https://www.fresha.com/book-now/formtheory-pr6mm7jr/all-offer?share=true&amp;pId=3095569" target="_blank" rel="noopener" class="cta">Book a session</a>
+    <a href="https://cal.com/bodywork-by-amy" data-cal-link="bodywork-by-amy" class="cta">Book a session</a>
     <p class="disclaimer">Massage for relaxation, prevention, and recovery. This is not a substitute for medical diagnosis or treatment. If you have an injury please see your doctor.</p>
   </div>
 </section>
@@ -1042,6 +1067,28 @@
       if (!wasOpen) item.classList.add('open');
     });
   });
+</script>
+<script>
+  // Cal.com booking: the embed script loads only after a visitor clicks a booking button.
+  (function(){
+    var loaded=false;
+    function loadCal(){
+      if(loaded) return; loaded=true;
+      (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", {origin: "https://app.cal.com"});
+      Cal("ui", {theme: "light", cssVarsPerTheme: {light: {"cal-brand": "#9A3019"}}, hideEventTypeDetails: false, layout: "month_view"});
+    }
+    document.querySelectorAll('a[data-cal-link]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        loadCal();
+        Cal("modal", {calLink: a.getAttribute('data-cal-link'), config: {layout: "month_view"}});
+        // If the Cal.com script can't load (e.g. blocked), open the booking page directly instead.
+        var tag=document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+        if(tag && !tag.dataset.fallback){ tag.dataset.fallback='1'; tag.addEventListener('error', function(){ window.location.href=a.href; }); }
+      });
+    });
+  })();
 </script>
 </body>
 </html>
