@@ -788,7 +788,12 @@
     padding:14px 28px; background:var(--evenfall); color:var(--charcoal);
   }
   .map-consent button:hover{background:var(--blush);}
-  .hero-photo{object-position:72% center;}
+  .location-carousel .slide{position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .8s ease, visibility 0s linear .8s;}
+  .location-carousel .slide.is-active{opacity:1; visibility:visible; transition:opacity .8s ease;}
+  .location-carousel .slide-map{background:var(--charcoal);}
+  .carousel-dots{position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:10px; z-index:2;}
+  .carousel-dots button{width:10px; height:10px; padding:0; border:0; border-radius:50%; cursor:pointer; background:rgba(255,238,219,0.5); box-shadow:0 0 0 1px rgba(51,23,32,0.25);}
+  .carousel-dots button.is-active{background:var(--ivory);}
   .location-map{position:absolute; inset:0; width:100%; height:100%; border:0;}
 </style>
 </head>
@@ -815,7 +820,7 @@
 </nav>
 
 <header class="hero">
-  <img class="hero-photo" src="images/soul-treats-studio.webp" width="1400" height="915" fetchpriority="high" alt="Amy in the bright massage room at Soul Treats studio, Berlin Mitte">
+  <img class="hero-photo" src="images/hero.webp" srcset="images/hero.webp 1400w, images/hero-2400.webp 2400w" sizes="100vw" width="1400" height="1027" fetchpriority="high" alt="Close-up of hands giving a deep tissue back massage">
   <div class="hero-scrim" aria-hidden="true"></div>
   <h1>Massage therapy that supports an active life</h1>
   <p class="lede">Every session meets you where you are, whether that's releasing tension, easing into movement, or simply relaxing.</p>
@@ -897,7 +902,7 @@
       <p>I work at Soul Treats, a bright and tranquil studio on the border of Mitte and Prenzlauer Berg. It's near Mauerpark, on the U8 and tram M10.</p>
       <a href="https://maps.app.goo.gl/4iH1aD5xkUycbZQE8" target="_blank" rel="noopener">Get me directions</a>
     </div>
-    <div class="location-block" id="map-block"><div class="map-consent"><button type="button" id="map-load">Show map</button><p>The map is loaded from Google Maps. When you click, your IP address is sent to Google.</p></div></div>
+    <div class="location-block location-carousel" id="loc-carousel" role="region" aria-label="Studio photo and map"><div class="slide is-active"><img class="location-photo" src="images/soul-treats-studio.webp" width="1400" height="915" loading="lazy" decoding="async" alt="Amy in the bright massage room at Soul Treats studio, Berlin Mitte"></div><div class="slide slide-map" id="map-block"><div class="map-consent"><button type="button" id="map-load">Show map</button><p>The map is loaded from Google Maps. When you click, your IP address is sent to Google.</p></div></div><div class="carousel-dots"><button type="button" class="is-active" aria-pressed="true" aria-label="Show photo"></button><button type="button" aria-pressed="false" aria-label="Show map"></button></div></div>
   </div>
 </section>
 
@@ -1112,6 +1117,21 @@
     f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade'; f.allowFullscreen=true;
     var b=document.getElementById('map-block'); b.innerHTML=''; b.appendChild(f);
   });
+</script>
+<script>
+  (function(){
+    var root=document.getElementById('loc-carousel'); if(!root) return;
+    var slides=root.querySelectorAll('.slide'), dots=root.querySelectorAll('.carousel-dots button'), i=0, timer=null, stopped=false;
+    function show(n){ i=n; slides.forEach(function(s,k){s.classList.toggle('is-active',k===n);}); dots.forEach(function(d,k){d.classList.toggle('is-active',k===n); d.setAttribute('aria-pressed',k===n);}); }
+    function start(){ if(stopped||timer) return; timer=setInterval(function(){ show((i+1)%slides.length); }, 5000); }
+    function pause(){ clearInterval(timer); timer=null; }
+    function stop(){ stopped=true; pause(); }
+    dots.forEach(function(d,k){ d.addEventListener('click', function(){ stop(); show(k); }); });
+    root.addEventListener('mouseenter', pause); root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', pause); root.addEventListener('focusout', start);
+    document.getElementById('map-load').addEventListener('click', stop);
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  })();
 </script>
 </body>
 </html>
