@@ -778,6 +778,18 @@
   .about-photo,.location-photo{opacity:1; mix-blend-mode:normal;}
   .about-block{aspect-ratio:4/5; max-width:480px;}
   .about-photo{object-position:center 25%;}
+  .map-consent{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    padding:28px; text-align:center; color:var(--ivory); font-family:'Plus Jakarta Sans', sans-serif;
+  }
+  .map-consent p{font-size:14px; line-height:1.5; max-width:34ch; margin:0; color:rgba(255,238,219,0.85);}
+  .map-consent button{
+    font:inherit; font-size:15px; font-weight:500; cursor:pointer; border:0; border-radius:10px;
+    padding:14px 28px; background:var(--evenfall); color:var(--charcoal);
+  }
+  .map-consent button:hover{background:var(--blush);}
+  .hero-photo{object-position:72% center;}
+  .location-map{position:absolute; inset:0; width:100%; height:100%; border:0;}
 </style>
 </head>
 <body>
@@ -803,7 +815,7 @@
 </nav>
 
 <header class="hero">
-  <img class="hero-photo" src="images/hero.webp" srcset="images/hero.webp 1400w, images/hero-2400.webp 2400w" sizes="100vw" width="1400" height="1027" fetchpriority="high" alt="Close-up of hands giving a deep tissue back massage">
+  <img class="hero-photo" src="images/soul-treats-studio.webp" width="1400" height="915" fetchpriority="high" alt="Amy in the bright massage room at Soul Treats studio, Berlin Mitte">
   <div class="hero-scrim" aria-hidden="true"></div>
   <h1>Massage therapy that supports an active life</h1>
   <p class="lede">Every session meets you where you are, whether that's releasing tension, easing into movement, or simply relaxing.</p>
@@ -885,7 +897,7 @@
       <p>I work at Soul Treats, a bright and tranquil studio on the border of Mitte and Prenzlauer Berg. It's near Mauerpark, on the U8 and tram M10.</p>
       <a href="https://maps.app.goo.gl/4iH1aD5xkUycbZQE8" target="_blank" rel="noopener">Get me directions</a>
     </div>
-    <div class="location-block"><img class="location-photo" src="images/soul-treats-studio.webp" width="1400" height="915" loading="lazy" decoding="async" alt="Amy in the bright massage room at Soul Treats studio, Berlin Mitte"></div>
+    <div class="location-block" id="map-block"><div class="map-consent"><button type="button" id="map-load">Show map</button><p>The map is loaded from Google Maps. When you click, your IP address is sent to Google.</p></div></div>
   </div>
 </section>
 
@@ -1092,6 +1104,14 @@
       });
     });
   })();
+</script>
+<script>
+  document.getElementById('map-load').addEventListener('click', function(){
+    var f=document.createElement('iframe');
+    f.className='location-map'; f.src='https://www.google.com/maps/embed/v1/place?key=AIzaSyDwuqGNLSxvtpWE66ECuK-LNcRy1X8ddAQ&q=Amy%20Brumet%20Massage%2C%20Sch%C3%B6nholzer%20Str.%2013%2C%2010115%20Berlin&zoom=15'; f.title='Map: Amy Brumet Massage at Soul Treats, Schönholzer Str. 13, Berlin';
+    f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade'; f.allowFullscreen=true;
+    var b=document.getElementById('map-block'); b.innerHTML=''; b.appendChild(f);
+  });
 </script>
 </body>
 </html>
