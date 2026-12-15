@@ -1,11 +1,11 @@
-// Stripe payment links for gift vouchers and packages.
+// Stripe payment links for gift vouchers and bundles.
 // This is the only place the Stripe URLs live. To switch from test to live,
 // replace the three URLs below with the live payment links from Stripe.
-// The site links to /gift-60, /gift-90 and /package, which forward here.
+// The site links to /gift-60, /gift-90 and /bundle, which forward here.
 window.PAYMENT_LINKS = {
   "gift-60": "https://buy.stripe.com/test_aFa4grcENga52aT3ME8so00",  // 60 min voucher, €70
   "gift-90": "https://buy.stripe.com/test_eVq9ALcENcXT7vd3ME8so01",  // 90 min voucher, €100
-  "package": "https://buy.stripe.com/test_28EfZ9eMVf619Dl2IA8so02"   // 3 x 60 min package, €180
+  "bundle":  "https://buy.stripe.com/test_28EfZ9eMVf619Dl2IA8so02"   // 3 x 60 min bundle, €180
 };
 
 (function () {
