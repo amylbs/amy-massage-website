@@ -804,6 +804,16 @@
   .carousel-dots button{width:10px; height:10px; padding:0; border:0; border-radius:50%; cursor:pointer; background:rgba(255,238,219,0.5); box-shadow:0 0 0 1px rgba(51,23,32,0.25);}
   .carousel-dots button.is-active{background:var(--ivory);}
   .location-map{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  /* Gift vouchers & packages */
+  #gifts{padding-top:0;}
+  .gift-grid .offer-cell .price{font-family:'Plus Jakarta Sans', sans-serif; font-weight:500; font-size:28px; letter-spacing:-0.03em; color:var(--terracotta); margin:0 0 14px; line-height:1.15;}
+  .gift-grid .offer-cell .price .save{font-size:13px; font-weight:500; letter-spacing:0; color:var(--charcoal); background:var(--blush); border-radius:999px; padding:4px 10px; margin-left:10px; vertical-align:middle;}
+  .gift-grid .offer-cell .buy-link{margin-top:auto; padding-top:24px; align-self:flex-start;}
+  .gift-grid .offer-cell .buy-link a{display:inline-block; text-decoration:none; font-family:'Plus Jakarta Sans', sans-serif; font-weight:500; font-size:15px; padding:16px 0 14px; width:162px; text-align:center; border-radius:10px; background:var(--charcoal); color:var(--ivory);}
+  .gift-grid .offer-cell .buy-link a:hover{background:var(--terracotta);}
+  .gift-grid .offer-cell.package{background:var(--linen); border-radius:24px; border-right:none;}
+  .gift-note{font-size:14px; color:var(--charcoal-soft); margin:20px 0 0;}
+  @media (max-width:760px){.gift-grid .offer-cell .buy-link{align-self:stretch;} .gift-grid .offer-cell .buy-link a{width:100%;} .gift-grid .offer-cell.package{margin-top:12px;}}
 </style>
 </head>
 <body>
@@ -898,6 +908,36 @@
         <a href="https://cal.com/bodywork-by-amy" data-cal-link="bodywork-by-amy" class="cta">Book a session</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="gifts">
+  <div class="wrap">
+    <p class="label">Gift vouchers &amp; packages</p>
+    <h2>Give the gift of massage</h2>
+    <p class="measure" style="color:var(--charcoal-soft); font-family:'Plus Jakarta Sans', sans-serif; font-size:16px; margin-bottom:0;">Treat a friend or family member to a 60 or 90-minute massage of their choice. They can book online at amybrumet.com any time within 6 months.</p>
+
+    <div class="offer-grid gift-grid">
+      <div class="offer-cell">
+        <h3>60 minute voucher</h3>
+        <p class="price">€70</p>
+        <p>A 60-minute Signature Deep or Relax and Unwind massage, whichever they choose.</p>
+        <p class="buy-link"><a href="/gift-60">Buy voucher</a></p>
+      </div>
+      <div class="offer-cell">
+        <h3>90 minute voucher</h3>
+        <p class="price">€100</p>
+        <p>A 90-minute Signature Deep or Relax and Unwind massage, whichever they choose.</p>
+        <p class="buy-link"><a href="/gift-90">Buy voucher</a></p>
+      </div>
+      <div class="offer-cell package">
+        <h3>3 &times; 60 minute package</h3>
+        <p class="price">€180<span class="save">Save €30</span></p>
+        <p>Three 60-minute massages for €180 instead of €210. Use them within 6 months, for yourself or shared with family and friends.</p>
+        <p class="buy-link"><a href="/package">Buy package</a></p>
+      </div>
+    </div>
+    <p class="gift-note">Payment is handled securely by Stripe. Vouchers and packages are valid for 6 months from purchase.</p>
   </div>
 </section>
 
