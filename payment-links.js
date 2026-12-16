@@ -5,7 +5,7 @@
 window.PAYMENT_LINKS = {
   "gift-60":   "https://buy.stripe.com/test_aFa4grcENga52aT3ME8so00",  // 60 min voucher, €70
   "gift-90":   "https://buy.stripe.com/test_eVq9ALcENcXT7vd3ME8so01",  // 90 min voucher, €100
-  "bundle-60": "https://buy.stripe.com/test_28EfZ9eMVf619Dl2IA8so02",  // Bundle 3 x 60 min, €180
+  "bundle-60": "https://buy.stripe.com/test_28EfZ9eMVf619Dl2IA8so02",  // Bundle 3 x 60 min, €175
   "bundle-90": "https://buy.stripe.com/test_5kQcMX7ktaPLdTB5UM8so03"   // Bundle 3 x 90 min, €255
 };
 
